@@ -1,6 +1,6 @@
 
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><style>main{max-width:760px;margin:auto;padding:32px 18px}input,select,textarea{width:100%;margin-top:10px;padding:10px;font:inherit;color:var(--ivory);background:var(--coal);border:1px solid #6b5a3c;border-radius:10px}.btn{margin:12px 8px 0 0;padding:6px 20px;border:1px solid var(--brass);border-radius:10px}article{border-bottom:1px solid #6b5a3c;padding:14px 0;overflow-wrap:anywhere;white-space:pre-line}[hidden]{display:none}</style><title>সদস্য | বুধসন্ধ্যা</title></head><body><main>
-<p><a href="index.html">হোমে ফিরুন</a></p><div id="out">আনা হচ্ছে…</div></main>
+<p><a href="index.html">হোBack to Home</a></p><div id="out">Data fetching…</div></main>
 <script src="js/config.js"></script>
 <script>
 const out = document.getElementById("out");
@@ -11,7 +11,7 @@ const add = (tag, text) => { const n = document.createElement(tag); n.textConten
     const id = encodeURIComponent(new URLSearchParams(location.search).get("id") || "");
     const [m, list] = await Promise.all([get("action=member&id=" + id), get("action=content&memberId=" + id)]);
     out.replaceChildren();
-    if (!m) return add("p", "সদস্য পাওয়া যায়নি।");
+    if (!m) return add("p", "Member not available।");
     add("h2", m.name); add("p", m.role); add("p", m.bio || m.intro);
     m.links.forEach(l => { const a = add("a", l.platform + " "); a.href = l.url; a.rel = "noopener"; });
     add("h2", "প্রকাশিত সৃষ্টি");
