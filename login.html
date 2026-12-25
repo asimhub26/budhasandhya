@@ -1,5 +1,3 @@
-
-
 <!doctype html>
 <html lang="bn">
 <head>
@@ -7,25 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Login | বুধসন্ধ্যা</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 <style>
-body{min-height:100vh;display:grid;place-items:center;padding:30px 16px;background:linear-gradient(135deg,#362c40,#0c0e16 70%)}
-.wrap{position:relative;width:min(440px,100%)}
-.ball{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff6dc,#c9a878 30%,#8d704b)}
-.glass{position:relative;padding:36px 28px;text-align:center;border-radius:28px;border:1px solid rgba(235,225,245,.45);background:rgba(45,40,65,.45);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-#gbtn{display:flex;justify-content:center;margin:20px 0}
-input,textarea{width:100%;margin-top:12px;padding:10px 14px;font:inherit;color:inherit;border-radius:12px;border:1px solid rgba(235,225,245,.3);background:rgba(0,0,0,.3)}
-.btn{margin-top:14px;padding:8px 22px;border-radius:12px;background:linear-gradient(90deg,#8f7450,#60447f)}
-.req{margin-top:16px;padding-top:12px;border-top:1px solid rgba(235,225,245,.25);text-align:left;overflow-wrap:anywhere}
+body{min-height:100vh;display:grid;place-items:center;padding:70px 20px;overflow-x:hidden;background:radial-gradient(circle at 15% 10%,#41334d,transparent 55%),linear-gradient(150deg,#1b1a2a,#07080d)}
+.wrap{position:relative;width:min(420px,100%);animation:rise 1s ease both}
+.ball{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fffbe8,#e9cf9f 18%,#b59468 55%,#86694a);box-shadow:0 24px 50px rgba(0,0,0,.5);animation:float 7s ease-in-out infinite}
+.b1{width:160px;height:160px;left:-65px;top:120px}
+.b2{width:180px;height:180px;right:-70px;top:-55px;animation-delay:-2s}
+.b3{width:110px;height:110px;right:10px;bottom:-45px;animation-delay:-4s}
+.glass{position:relative;padding:36px 30px 28px;text-align:center;border-radius:32px;border:1.5px solid rgba(235,222,250,.5);background:linear-gradient(150deg,rgba(100,85,125,.38),rgba(20,20,36,.55));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.2)}
+.logo{width:92px;height:92px;margin:0 auto 10px;border-radius:50%;border:2px solid var(--brass);background:url(assets/images/hero-diya.jpg) 28% 38%/190% no-repeat;box-shadow:0 0 28px rgba(255,190,90,.45)}
+h1{font-size:2.2rem;line-height:1.5;text-shadow:0 0 20px rgba(255,170,60,.4)}
+.sub{font-size:.85rem;color:var(--mute)}
+#msg{margin-top:18px}
+#gbtn{display:flex;justify-content:center;min-height:44px;margin-top:16px}
+input,textarea{width:100%;margin-top:12px;padding:11px 16px;font:inherit;color:#fff;text-align:center;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(90deg,rgba(190,155,105,.35),rgba(100,70,135,.45))}
+::placeholder{color:#ddd4e6}
+.btn{display:block;width:100%;margin-top:14px;padding:10px;border-radius:14px;font-weight:700;text-decoration:none;color:#fff;background:linear-gradient(90deg,#a3845a,#674890);transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.btn:disabled{opacity:.5}
+.req{margin-top:16px;padding:14px;text-align:left;border-radius:16px;background:rgba(0,0,0,.25);overflow-wrap:anywhere}
+.home{display:inline-block;margin-top:20px;font-size:.95rem}
 [hidden]{display:none}
+@keyframes float{50%{transform:translateY(-14px)}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="ball" style="width:170px;height:170px;left:-60px;top:40px"></div>
-  <div class="ball" style="width:190px;height:190px;right:-65px;top:-55px"></div>
+  <div class="ball b1"></div><div class="ball b2"></div><div class="ball b3"></div>
   <main class="glass">
-    <h2>বুধসন্ধ্যা</h2>
+    <div class="logo" aria-hidden="true"></div>
+    <h1>বুধসন্ধ্যা</h1>
+    <p class="sub">আমাদের দরজা হাট করে খোলা</p>
     <p id="msg" role="status">Google account দিয়ে sign in করুন</p>
     <div id="gbtn"></div>
     <div id="form" hidden>
@@ -35,7 +46,7 @@ input,textarea{width:100%;margin-top:12px;padding:10px 14px;font:inherit;color:i
       <button class="btn" id="send">আবেদন পাঠান</button>
     </div>
     <div id="admin"></div>
-    <p><a href="index.html">হোমে ফিরুন</a></p>
+    <a class="home" href="index.html">← হোমে ফিরুন</a>
   </main>
 </div>
 <script src="js/config.js"></script>
