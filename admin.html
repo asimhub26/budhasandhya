@@ -1,1 +1,68 @@
 
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin | বুধসন্ধ্যা</title><link rel="stylesheet" href="css/style.css"><style>main{max-width:820px;margin:auto;padding:30px 18px}h2{margin-top:30px}article{border-bottom:1px solid #6b5a3c;padding:14px 0;overflow-wrap:anywhere}.body{white-space:pre-wrap}.btn{margin:8px 8px 0 0;padding:4px 18px;border:1px solid var(--brass);border-radius:10px}input[type=number]{width:80px;margin:0 10px;font:inherit}</style></head><body><main>
+<p><a href="index.html">হোম</a> · <a href="login.html">Login</a></p>
+<p id="msg" role="status">আনা হচ্ছে…</p>
+<h2>অপেক্ষমাণ লেখা</h2><div id="pending"></div>
+<h2>প্রকাশিত লেখা</h2><div id="approved"></div>
+<h2>সদস্য</h2><div id="members"></div>
+<h2>Activity Log</h2><div id="logs"></div>
+<p><a href="login.html">সদস্যপদের আবেদন দেখতে Login page-এ যান</a></p>
+</main>
+<script src="js/config.js"></script>
+<script>
+const $ = id => document.getElementById(id), token = sessionStorage.getItem("idToken");
+async function call(action, extra) {
+  if (!token) throw new Error("আগে Login page থেকে sign in করুন।");
+  const res = await fetch(CONFIG.API_URL, { method: "POST", body: JSON.stringify({ action, idToken: token, ...extra }) });
+  const json = await res.json();
+  if (!json.ok) throw new Error(json.error);
+  return json.data;
+}
+function add(parent, tag, text = "", cls = "") {
+  const n = document.createElement(tag);
+  n.textContent = text; n.className = cls; parent.append(n); return n;
+}
+function button(parent, text, onclick) { add(parent, "button", text, "btn").onclick = onclick; }
+async function run(task) {
+  const all = document.querySelectorAll("button");
+  all.forEach(b => b.disabled = true);
+  $("msg").textContent = "অপেক্ষা করুন…";
+  try { const d = await task(); if (d) render(d); $("msg").textContent = ""; }
+  catch (err) { $("msg").textContent = err.message; scrollTo(0, 0); }
+  finally { document.querySelectorAll("button").forEach(b => b.disabled = false); }
+}
+async function download(contentId) {
+  const f = await call("getFile", { contentId });
+  const bytes = Uint8Array.from(atob(f.data), c => c.charCodeAt(0));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([bytes])); a.download = f.name; a.click();
+}
+function render(d) {
+  for (const kind of ["pending", "approved"]) {
+    $(kind).replaceChildren();
+    if (!d[kind].length) add($(kind), "p", "কিছু নেই।");
+    d[kind].forEach(c => {
+      const a = add($(kind), "article");
+      add(a, "strong", `${c.title} · ${c.author} (${c.category})`);
+      const more = add(a, "details"); add(more, "summary", "পুরো লেখা পড়ুন"); add(more, "div", c.body, "body");
+      const review = decision => run(() => call("reviewContent", { contentId: c.id, version: c.version, decision }));
+      if (c.hasFile) button(a, "ফাইল Download", () => run(() => download(c.id)));
+      if (kind === "pending") button(a, "Approve", () => review("approved"));
+      button(a, kind === "pending" ? "Reject" : "Unpublish", () => review("rejected"));
+    });
+  }
+  $("members").replaceChildren();
+  d.members.forEach(m => {
+    const a = add($("members"), "article");
+    add(a, "p", `${m.name} · ${m.email} · ${m.status}`);
+    const label = add(a, "label"), box = add(label, "input"); box.type = "checkbox"; box.checked = m.featured; label.append(" Featured");
+    const order = add(a, "input"); order.type = "number"; order.min = 1; order.value = m.order; order.placeholder = "ক্রম";
+    const save = status => run(() => call("setMember", { memberId: m.id, status, featured: box.checked, order: order.value }));
+    button(a, "Save", () => save(m.status));
+    button(a, m.status === "active" ? "নিষ্ক্রিয় করুন" : "সক্রিয় করুন", () => save(m.status === "active" ? "inactive" : "active"));
+  });
+  $("logs").replaceChildren();
+  d.logs.forEach(l => add($("logs"), "article", l));
+}
+run(() => call("adminData"));
+</script></body></html>
