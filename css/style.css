@@ -1,0 +1,64 @@
+:root{--black:#050507;--navy:#0b1024;--coal:#16161d;--brass:#c9953f;--flame:#ffc766;--ivory:#f3e9d6;--mute:#b5ad9f;--pad:clamp(18px,6vw,88px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--black);color:var(--ivory);font:400 17px/1.8 "Noto Serif Bengali",serif}
+a{color:var(--flame)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--flame);outline-offset:3px}
+
+.nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:12px var(--pad);background:rgba(5,5,7,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,149,63,.2)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:1.35rem;font-weight:700}
+.brand svg{width:38px;filter:drop-shadow(0 0 8px rgba(255,199,102,.7))}
+.flame{transform-origin:24px 24px;animation:flicker 2.4s ease-in-out infinite}
+#menu{display:flex;gap:26px;align-items:center;font-family:"Cormorant Garamond",serif;font-size:1.15rem}
+#menu a{color:var(--ivory);text-decoration:none}
+#menu a:hover{color:var(--flame)}
+.login{border:1px solid var(--brass);border-radius:30px;padding:0 20px}
+.menu-btn{display:none}
+
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:flex-end;padding:90px var(--pad) 50px;background:linear-gradient(90deg,rgba(0,0,0,.05) 25%,rgba(0,0,0,.82) 68%),url(../assets/images/hero-diya.jpg) center 20%/cover}
+.hero-text{max-width:560px;animation:rise 1.4s ease both}
+h1{font-size:clamp(3.4rem,9vw,7.5rem);line-height:1.35;color:var(--flame);text-shadow:0 0 30px rgba(255,170,60,.45)}
+.tag{font-size:clamp(1.15rem,2vw,1.45rem)}
+.en{margin-top:14px;font-family:"Cormorant Garamond",serif;font-size:1.2rem;color:var(--mute)}
+
+.band{padding:72px var(--pad)}
+.band:nth-of-type(even){background:var(--navy)}
+h2{font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.5}
+h2 small{display:block;font:500 1.05rem "Cormorant Garamond",serif;color:var(--brass)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--brass);font-size:1.6rem;line-height:1}
+.arrows button:disabled{opacity:.3;cursor:default}
+
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 60px)/4);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 0 12px;scrollbar-width:none;cursor:grab}
+.track.drag{scroll-snap-type:none;cursor:grabbing}
+.card{scroll-snap-align:start;text-align:center;padding:26px 16px;border-radius:120px 120px 16px 16px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(243,233,214,.16);transition:transform .25s,border-color .25s;user-select:none}
+.card:hover{transform:translateY(-6px);border-color:var(--flame)}
+.photo{width:128px;height:128px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;overflow:hidden;font-size:3rem;background:radial-gradient(circle at 35% 30%,#fff2cf,#a8834f 70%);color:var(--navy)}
+.photo img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.card strong{display:block;font-size:1.15rem}
+.card em{display:block;font-style:normal;color:var(--brass)}
+.card span{display:block;font-size:.9rem;color:var(--mute)}
+
+.cats{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));column-gap:36px;margin-top:24px}
+.cats li{border-bottom:1px solid rgba(201,149,63,.35);padding:18px 0;font-size:1.35rem}
+.cats span{display:block;font:500 1rem "Cormorant Garamond",serif;color:var(--mute)}
+.prose p{max-width:62ch;margin-top:12px}
+footer{text-align:center;padding:28px;color:var(--mute);background:var(--coal)}
+
+dialog{margin:auto;width:min(420px,90vw);padding:40px 28px;text-align:center;color:var(--ivory);border:1px solid rgba(243,233,214,.4);border-radius:28px;background:linear-gradient(150deg,rgba(90,70,110,.55),rgba(20,20,35,.75));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.close{position:absolute;top:10px;right:18px;font-size:1.8rem}
+
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes flicker{50%{transform:scale(.92,1.07)}}
+@media(max-width:900px){
+  .menu-btn{display:block}
+  #menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:20px;background:rgba(5,5,7,.97)}
+  #menu.open{display:flex}
+  .hero{align-items:flex-end;justify-content:center;text-align:center;background:linear-gradient(transparent 40%,rgba(0,0,0,.75) 62%,#000),url(../assets/images/hero-diya.jpg) 30% top/auto 75% no-repeat #000}
+  .track{grid-auto-columns:70%}
+  .arrows{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
