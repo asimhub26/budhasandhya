@@ -1,4 +1,3 @@
-
 const GOOGLE_CLIENT_ID = "425374599265-negvovvdgqb4b92ite5b3v79st4tt7c7.apps.googleusercontent.com";
 const $ = id => document.getElementById(id);
 let idToken = "";   // শুধু memory-তে থাকে; refresh করলে আবার sign in
@@ -7,7 +6,7 @@ const TEXT = {
   visitor: "সদস্য হতে নিচের আবেদনটি পূরণ করুন।",
   pending: "আপনার আবেদন Super Admin-এর বিবেচনায় আছে।",
   rejected: "আগের আবেদন গৃহীত হয়নি। চাইলে আবার আবেদন করুন।",
-  member: "স্বাগতম! আপনি অনুমোদিত সদস্য। Dashboard আসবে Phase 4-এ।",
+  member: "স্বাগতম! আপনি অনুমোদিত সদস্য। ",
   inactive: "আপনার account এখন নিষ্ক্রিয়।",
   super_admin: "স্বাগতম, Super Admin।"
 };
@@ -39,7 +38,8 @@ function add(parent, tag, text, cls) {
 }
 
 function renderRequests(list) {
-  const box = $("admin");
+  const box = $("requests") || add($("admin"), "div", "");
+  box.id = "requests";
   box.replaceChildren();
   add(box, "p", list.length ? "অপেক্ষমাণ আবেদন: " + list.length : "কোনও অপেক্ষমাণ আবেদন নেই।");
   list.forEach(r => {
@@ -64,10 +64,16 @@ function initGoogle() {
       idToken = response.credential;
       $("msg").textContent = "যাচাই হচ্ছে…";
       $("admin").replaceChildren();
+      sessionStorage.setItem("idToken", idToken);
       const me = await api("me");
       show(me.role);
+      if (me.role === "member" || me.role === "super_admin") {
+        const a = add($("admin"), "a", "আমার Dashboard খুলুন", "btn");
+        a.href = "dashboard.html";
+      }
       $("name").value = me.name;
       if (me.role === "super_admin") renderRequests(await api("listRequests"));
+      
     })
   });
   google.accounts.id.renderButton($("gbtn"), { theme: "filled_black", shape: "pill", size: "large" });
