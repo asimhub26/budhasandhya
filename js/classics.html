@@ -1,1 +1,42 @@
-
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>চিরায়ত সাহিত্য | বুধসন্ধ্যা</title><link rel="stylesheet" href="css/style.css"><style>main{max-width:760px;margin:auto;padding:30px 18px}input,textarea{width:100%;margin-top:10px;padding:10px;font:inherit;color:var(--ivory);background:var(--coal);border:1px solid #6b5a3c;border-radius:10px}.btn{margin:12px 8px 0 0;padding:6px 20px;border:1px solid var(--brass);border-radius:10px}article{border-bottom:1px solid #6b5a3c;padding:16px 0}.body{white-space:pre-wrap;overflow-wrap:anywhere}[hidden]{display:none}</style></head><body><main>
+<p><a href="index.html">হোম</a></p><h1 style="font-size:2.4rem">চিরায়ত সাহিত্য</h1>
+<form id="add" hidden><input name="author" placeholder="লেখকের নাম" required><input name="deathYear" type="number" placeholder="লেখকের মৃত্যুর সাল"><input name="title" placeholder="শিরোনাম" required><textarea name="body" rows="8" placeholder="লেখা" required></textarea><input name="source" placeholder="উৎস (কোন বই)"><input name="permission" placeholder="copyright থাকলে অনুমতির বিবরণ"><button class="btn">প্রকাশ করুন</button></form>
+<p id="msg" role="status"></p>
+<input id="q" placeholder="লেখক বা শিরোনাম খুঁজুন"><div id="list"></div><button class="btn" id="more" hidden>আরও দেখুন</button>
+</main>
+<script src="js/config.js"></script>
+<script>
+const $ = id => document.getElementById(id), form = $("add"), token = sessionStorage.getItem("idToken");
+let page = 1, latest = 0;
+async function read(res) { const j = await (await res).json(); if (!j.ok) throw new Error(j.error); return j.data; }
+const post = (action, extra) => read(fetch(CONFIG.API_URL, { method: "POST", body: JSON.stringify({ action, idToken: token, ...extra }) }));
+async function load(reset) {
+  if (reset) page = 1;
+  const mine = ++latest;
+  try {
+    const d = await read(fetch(CONFIG.API_URL + "?action=classics&page=" + page + "&q=" + encodeURIComponent($("q").value)));
+    if (mine !== latest) return;
+    if (reset) $("list").replaceChildren();
+    d.items.forEach(c => {
+      const a = document.createElement("article");
+      for (const [tag, text, cls] of [["h3", c.title], ["p", c.author], ["div", c.body, "body"], ["small", c.source]]) {
+        const n = document.createElement(tag); n.textContent = text; n.className = cls || ""; a.append(n);
+      }
+      $("list").append(a);
+    });
+    $("more").hidden = page * 20 >= d.total;
+  } catch (err) { $("msg").textContent = err.message; }
+}
+let timer;
+$("q").oninput = () => { clearTimeout(timer); timer = setTimeout(() => load(true), 400); };
+$("more").onclick = () => { page++; load(false); };
+form.onsubmit = async e => {
+  e.preventDefault();
+  const b = form.querySelector("button"); b.disabled = true;
+  try { await post("addClassic", Object.fromEntries(new FormData(form))); form.reset(); $("msg").textContent = "প্রকাশিত হয়েছে।"; load(true); }
+  catch (err) { $("msg").textContent = err.message; }
+  finally { b.disabled = false; }
+};
+if (token) post("me").then(me => form.hidden = me.role !== "super_admin").catch(() => {});
+load(true);
+</script></body></html>
