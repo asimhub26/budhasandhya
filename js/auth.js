@@ -71,6 +71,10 @@ function initGoogle() {
         const a = add($("admin"), "a", "আমার Dashboard খুলুন", "btn");
         a.href = "dashboard.html";
       }
+      if (me.role === "super_admin") {
+        const a = add($("admin"), "a", "Admin Panel খুলুন", "btn");
+        a.href = "admin.html";
+      }
       $("name").value = me.name;
       if (me.role === "super_admin") renderRequests(await api("listRequests"));
       
