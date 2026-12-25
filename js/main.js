@@ -12,7 +12,7 @@ menuBtn.onclick = () => setMenu(!menu.classList.contains("open"));
 menu.onclick = e => { if (e.target.closest("a,button")) setMenu(false); };
 
 function showModal(title, body) { $("mTitle").textContent = title; $("mBody").textContent = body; modal.showModal(); }
-$("loginBtn").onclick = () => showModal("Login", "Google Login চালু হবে Phase 3-এ।");
+$("loginBtn").onclick = () => { location.href = "login.html"; };
 
 // textContent ব্যবহার করা হয়েছে, যাতে Sheet-এর লেখা থেকে script চলতে না পারে
 function el(tag, text, cls) { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; }
