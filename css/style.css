@@ -71,3 +71,9 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .cats li{border:0;padding:0}
 .cats a{display:block;height:100%;padding:30px 22px;text-align:center;text-decoration:none;color:var(--ivory);border-radius:20px;border:1px solid rgba(201,149,63,.35);background:linear-gradient(155deg,#242038,#101018);box-shadow:0 16px 34px rgba(0,0,0,.6);transition:transform .25s,box-shadow .25s,border-color .25s}
 .cats a:hover{transform:translateY(-7px);border-color:var(--flame);box-shadow:0 22px 44px rgba(0,0,0,.7),0 0 26px rgba(255,190,90,.28)}
+/* সদস্য card: উচ্চতা স্থির */
+.card{display:flex;flex-direction:column;align-items:center;height:370px;overflow:hidden}
+.card .photo{flex:none}
+.card strong,.card em{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.card .more{margin-top:auto;font-style:normal;font-size:.9rem;color:var(--flame)}
