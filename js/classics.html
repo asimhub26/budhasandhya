@@ -1,4 +1,4 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>চিরায়ত সাহিত্য | বুধসন্ধ্যা</title><link rel="stylesheet" href="css/style.css"><style>main{max-width:760px;margin:auto;padding:30px 18px}input,textarea{width:100%;margin-top:10px;padding:10px;font:inherit;color:var(--ivory);background:var(--coal);border:1px solid #6b5a3c;border-radius:10px}.btn{margin:12px 8px 0 0;padding:6px 20px;border:1px solid var(--brass);border-radius:10px}article{border-bottom:1px solid #6b5a3c;padding:16px 0}.body{white-space:pre-wrap;overflow-wrap:anywhere}[hidden]{display:none}</style></head><body><main>
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>চিরায়ত সাহিত্য | বুধসন্ধ্যা</title><link rel="stylesheet" href="css/style.css?v=5"><style>main{max-width:760px;margin:auto;padding:30px 18px}input,textarea{width:100%;margin-top:10px;padding:10px;font:inherit;color:var(--ivory);background:var(--coal);border:1px solid #6b5a3c;border-radius:10px}.btn{margin:12px 8px 0 0;padding:6px 20px;border:1px solid var(--brass);border-radius:10px}article{border-bottom:1px solid #6b5a3c;padding:16px 0}.body{white-space:pre-wrap;overflow-wrap:anywhere}[hidden]{display:none}</style></head><body><main>
 <p><a href="index.html">হোম</a></p><h1 style="font-size:2.4rem">চিরায়ত সাহিত্য</h1>
 <form id="add" hidden><input name="author" placeholder="লেখকের নাম" required><input name="deathYear" type="number" placeholder="লেখকের মৃত্যুর সাল"><input name="title" placeholder="শিরোনাম" required><textarea name="body" rows="8" placeholder="লেখা" required></textarea><input name="source" placeholder="উৎস (কোন বই)"><input name="permission" placeholder="copyright থাকলে অনুমতির বিবরণ"><button class="btn">প্রকাশ করুন</button></form>
 <p id="msg" role="status"></p>
@@ -39,4 +39,5 @@ form.onsubmit = async e => {
 };
 if (token) post("me").then(me => form.hidden = me.role !== "super_admin").catch(() => {});
 load(true);
-</script></body></html>
+</script><script src="js/nav.js"></script>
+</body></html>
