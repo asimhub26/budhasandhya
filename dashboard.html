@@ -1,4 +1,4 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><style>main{max-width:760px;margin:auto;padding:32px 18px}input,select,textarea{width:100%;margin-top:10px;padding:10px;font:inherit;color:var(--ivory);background:var(--coal);border:1px solid #6b5a3c;border-radius:10px}.btn{margin:12px 8px 0 0;padding:6px 20px;border:1px solid var(--brass);border-radius:10px}article{border-bottom:1px solid #6b5a3c;padding:14px 0;overflow-wrap:anywhere;white-space:pre-line}[hidden]{display:none}</style><title>Dashboard | বুধসন্ধ্যা</title></head><body><main>
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css?v=5"><style>main{max-width:760px;margin:auto;padding:32px 18px}input,select,textarea{width:100%;margin-top:10px;padding:10px;font:inherit;color:var(--ivory);background:var(--coal);border:1px solid #6b5a3c;border-radius:10px}.btn{margin:12px 8px 0 0;padding:6px 20px;border:1px solid var(--brass);border-radius:10px}article{border-bottom:1px solid #6b5a3c;padding:14px 0;overflow-wrap:anywhere;white-space:pre-line}[hidden]{display:none}</style><title>Dashboard | বুধসন্ধ্যা</title></head><body><main>
 <p><a href="index.html">হোম</a> · <a href="login.html">Login</a></p>
 <p id="msg" role="status">আনা হচ্ছে…</p>
 <div id="app" hidden>
@@ -56,4 +56,5 @@ cf.onsubmit = async e => {
   if (await run(async () => call("saveContent", { ...data, file: f ? await readFile(f) : null }), "জমা হয়েছে, অনুমোদনের অপেক্ষায়।")) cf.reset();
 };
 run(() => call("myData"), "");
-</script></body></html>
+</script><script src="js/nav.js"></script>
+</body></html>
