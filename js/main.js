@@ -21,7 +21,7 @@ function card(m) {
   const b = el("button", "", "card"), p = el("div", "", "photo");
   if (m.photo) { const img = el("img"); img.src = m.photo; img.alt = m.name; img.loading = "lazy"; p.append(img); }
   else p.textContent = [...m.role][0];
-  b.append(p, el("strong", m.name), el("em", m.role), el("span", m.intro));
+  b.append(p, el("strong", m.name), el("em", m.role), el("span", m.intro), el("i", "Read more...", "more"));
   b.onclick = () => { location.href = "member.html?id=" + encodeURIComponent(m.id); };
   return b;
 }
