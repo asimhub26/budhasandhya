@@ -1,13 +1,19 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Notification | বুধসন্ধ্যা</title><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css?v=7"><style>main{max-width:760px;margin:auto;padding:30px 16px}input,select,textarea{width:100%;margin-top:10px;padding:10px;font:inherit;color:var(--ivory);background:var(--coal);border:1px solid #6b5a3c;border-radius:10px}.btn{margin-top:12px;padding:6px 20px;border:1px solid var(--brass);border-radius:10px}article{margin-top:20px;padding:22px;border-radius:18px;border:1px solid rgba(201,149,63,.35);background:linear-gradient(155deg,#201d30,#101018);box-shadow:0 14px 30px rgba(0,0,0,.6)}article.urgent{border-color:#ff7a59}article h3{color:var(--flame)}article small{color:var(--brass)}article div{white-space:pre-wrap;overflow-wrap:anywhere}[hidden]{display:none}</style></head><body><main>
 <h1 style="font-size:2.2rem">Notification</h1>
-<form id="add" hidden><select name="type"><option value="notice">নোটিস</option><option value="message">নতুন বার্তা</option><option value="urgent">জরুরি সূচনা</option><option value="program">আসন্ন অনুষ্ঠান</option></select><input name="title" placeholder="শিরোনাম" maxlength="150" required><textarea name="body" rows="6" placeholder="বিস্তারিত" maxlength="5000"></textarea><label>অনুষ্ঠানের তারিখ (শুধু অনুষ্ঠানের জন্য)<input name="date" type="date"></label><button class="btn">প্রকাশ করুন</button></form>
+<form id="add" hidden><select name="type"><option value="notice">নোটিস</option><option value="message">নতুন বার্তা</option><option value="urgent">জরুরি সূচনা</option><option value="program">আসন্ন অনুষ্ঠান</option></select><input name="title" placeholder="শিরোনাম" maxlength="150" required><textarea name="body" rows="6" placeholder="বিস্তারিত" maxlength="5000"></textarea><label>অনুষ্ঠানের তারিখ (শুধু অনুষ্ঠানের জন্য)<input name="date" type="date"></label><button class="btn" id="save">প্রকাশ করুন</button> <button class="btn" type="reset" id="cancel" hidden>বাতিল</button></form>
 <p id="msg" role="status">আনা হচ্ছে…</p><div id="list"></div>
 </main>
 <script src="js/config.js"></script>
 <script>
 const $ = id => document.getElementById(id), form = $("add"), token = sessionStorage.getItem("idToken");
 const LABEL = { urgent: "জরুরি সূচনা", program: "আসন্ন অনুষ্ঠান", notice: "নোটিস", message: "নতুন বার্তা" };
-let admin = false;
+let admin = false, editing = "";
+function setEditing(id) {
+  editing = id;
+  $("save").textContent = id ? "পরিবর্তন Save করুন" : "প্রকাশ করুন";
+  $("cancel").hidden = !id;
+}
+form.addEventListener("reset", () => setEditing(""));
 async function read(res) { const j = await (await res).json(); if (!j.ok) throw new Error(j.error); return j.data; }
 const post = (action, extra) => read(fetch(CONFIG.API_URL, { method: "POST", body: JSON.stringify({ action, idToken: token, ...extra }) }));
 function add(parent, tag, text = "") { const n = document.createElement(tag); n.textContent = text; parent.append(n); return n; }
@@ -20,10 +26,18 @@ async function load() {
       add(a, "small", LABEL[n.type] + (n.date ? " · " + n.date.split("-").reverse().join("-") : ""));
       add(a, "h3", n.title); add(a, "div", n.body);
       if (!admin) return;
+      const e = add(a, "button", "Edit"); e.className = "btn";
+      e.onclick = () => {
+        for (const k of ["type", "title", "body", "date"]) form.elements[k].value = n[k];
+        setEditing(n.id);
+        $("msg").textContent = "উপরের form-এ বদলে Save করুন।";
+        form.scrollIntoView();
+      };
+      a.append(" ");
       const b = add(a, "button", "সরিয়ে দিন"); b.className = "btn";
       b.onclick = async () => {
         b.disabled = true;
-        try { await post("removeNotice", { noticeId: n.id }); await load(); }
+        try { await post("removeNotice", { noticeId: n.id }); if (editing === n.id) form.reset(); await load(); }
         catch (err) { $("msg").textContent = err.message; b.disabled = false; }
       };
     });
@@ -32,8 +46,8 @@ async function load() {
 }
 form.onsubmit = async e => {
   e.preventDefault();
-  const b = form.querySelector("button"); b.disabled = true;
-  try { await post("addNotice", Object.fromEntries(new FormData(form))); form.reset(); await load(); }
+  const b = $("save"); b.disabled = true;
+  try { await post(editing ? "editNotice" : "addNotice", { ...Object.fromEntries(new FormData(form)), noticeId: editing }); form.reset(); await load(); }
   catch (err) { $("msg").textContent = err.message; }
   finally { b.disabled = false; }
 };
