@@ -65,7 +65,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* প্রদীপ ও লেখার নিচে আবছা বীণা */
 .hero{padding-bottom:0;min-height:max(100svh,calc(var(--w) + 130px))}
-.hero::after{content:"";position:absolute;z-index:-1;left:50%;bottom:12px;transform:translateX(-50%);width:min(82vw,440px);aspect-ratio:600/220;background:url(../assets/images/veena.webp) center/contain no-repeat;opacity:.8;filter:blur(.2px)}
+.hero::after{content:"";position:absolute;z-index:-1;left:50%;bottom:12px;transform:translateX(-50%);width:min(82vw,440px);aspect-ratio:600/220;background:url(../assets/images/veena.webp) center/contain no-repeat;opacity:0;filter:blur(px)}
 /* বিভাগের card */
 .cats{gap:22px}
 .cats li{border:0;padding:0}
