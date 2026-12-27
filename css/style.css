@@ -91,4 +91,11 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 }
 .hero-text .tag{text-shadow:0 1px 3px #000,0 0 8px #000,0 0 16px #000}
 .hero-text{top:calc(40px + var(--w) * .61)}
+/* PC-তে card-এর উপরের অংশ সবসময় পূর্ণ round/arch রাখতে */
+@media (min-width: 901px) {
+  .card {
+    border-radius: 999px 999px 16px 16px;
+  }
+}
+
 
