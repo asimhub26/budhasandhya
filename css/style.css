@@ -85,7 +85,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 /* v7: বীণা আরও স্পষ্ট */
 .hero{min-height:max(100svh,calc(var(--w) * 1.1 + 500px))}
 .hero::after{
-  top:calc(var(--w) * .62 + 150px);
+  top:calc(var(--w) * .62 + 170px);
   opacity:.54;
   filter:blur(.4px) brightness(.95) contrast(1.05);
 }
