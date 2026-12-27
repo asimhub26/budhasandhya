@@ -84,6 +84,6 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .hero::after{top:calc(var(--w) * .62 + 230px);bottom:auto;width:min(96vw,560px);aspect-ratio:2/1;background-image:url(../assets/images/veena.webp);opacity:.55;filter:blur(.7px) brightness(.9)}
 /* v7: বীণা ওপরে, tagline-এর পিছনে */
 .hero{min-height:max(100svh,calc(var(--w) * 1.1 + 500px))}
-.hero::after{top:calc(var(--w) * .62 + 160px);opacity:.5}
+.hero::after{top:calc(var(--w) * .62 + 160px);opacity:.15}
 .hero-text .tag{text-shadow:0 1px 3px #000,0 0 8px #000,0 0 16px #000}
 .hero-text{top:calc(40px + var(--w) * .61)}
