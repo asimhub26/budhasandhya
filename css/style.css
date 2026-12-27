@@ -86,3 +86,4 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .hero{min-height:max(100svh,calc(var(--w) * 1.1 + 500px))}
 .hero::after{top:calc(var(--w) * .62 + 180px);opacity:.45}
 .hero-text .tag{text-shadow:0 1px 3px #000,0 0 8px #000,0 0 16px #000}
+.hero-text{top:calc(40px + var(--w) * .52)}
