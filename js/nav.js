@@ -16,4 +16,16 @@
   toggle.onclick = () => toggle.setAttribute("aria-expanded", menu.classList.toggle("open"));
   document.body.prepend(header);
   document.body.style.paddingTop = "80px";
+
+  // আগের page-এ ফেরার বোতাম; আগের কোনও page না থাকলে homepage-এ যায়
+  const back = document.createElement("button");
+  back.type = "button";
+  back.textContent = "← Back";
+  back.style.cssText = "position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom, 0px));z-index:20;padding:6px 18px;border:1px solid #c9953f;border-radius:30px;background:rgba(10,10,16,.92);box-shadow:0 6px 18px rgba(0,0,0,.6)";
+  back.onclick = () => {
+    if (history.length > 1) history.back();
+    else location.href = root + "index.html";
+  };
+  document.body.append(back);
+  document.body.style.paddingBottom = "70px";
 })();
