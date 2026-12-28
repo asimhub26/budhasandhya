@@ -43,14 +43,35 @@ function add(parent, tag, text = "", cls = "") {
   n.textContent = text; n.className = cls; parent.append(n); return n;
 }
 function title(text) { add($("head"), "h1", text); document.title = text + " | বুধসন্ধ্যা"; }
+function mediaUrl(src) {
+  if (!src) return "";
+  if (/^(https?:\/\/|\/|\.\.\/)/i.test(src)) return src;
+  return src.replace(/^media\//i, "assets/images/");
+}
+
 function show(c) {
   const p = add($("list"), "article", "", "panel");
   add(p, "h3", c.title);
-  if (c.file && /\.(jpe?g|png)$/i.test(c.file)) { const i = add(p, "img"); i.src = c.file; i.alt = c.title; i.loading = "lazy"; }
+  const url = mediaUrl(c.file);
+  if (url && /\.(jpe?g|png|webp|gif|avif)(\?.*)?$/i.test(url)) {
+    const i = add(p, "img");
+    i.src = url;
+    i.alt = c.title;
+    i.loading = "lazy";
+    i.onerror = () => i.remove();
+  }
   add(p, "div", c.body, "text");
-  if (c.file && !/\.(jpe?g|png)$/i.test(c.file)) { const a = add(p, "a", "ফাইল Download", "by"); a.href = c.file; a.download = ""; }
-  if (cat) { const a = add(p, "a", "— " + c.author, "by"); a.href = "member.html?id=" + encodeURIComponent(c.memberId); }
+  if (c.file && !/\.(jpe?g|png|webp|gif|avif)(\?.*)?$/i.test(c.file)) {
+    const a = add(p, "a", "ফাইল Download", "by");
+    a.href = mediaUrl(c.file);
+    a.download = "";
+  }
+  if (cat) {
+    const a = add(p, "a", "— " + c.author, "by");
+    a.href = "member.html?id=" + encodeURIComponent(c.memberId);
+  }
 }
+
 async function load() {
   $("more").disabled = true;
   try {
