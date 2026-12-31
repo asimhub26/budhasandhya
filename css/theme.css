@@ -62,3 +62,11 @@ html .card,html .card:hover{box-shadow:0 4px 12px rgba(90,55,20,.08)}
 
 /* সদস্যের পাতার বড় নাম: shadow হালকা (প্রথম পাতার hero বাদে) */
 html body h1:not(.hero h1){text-shadow:0 1px 2px rgba(90,55,20,.18)}
+
+/* জ্বলন্ত প্রদীপ: ছবির শিখা কাঁপে, চারপাশে আলো ওঠানামা করে */
+.diya{position:absolute;z-index:-1;pointer-events:none;width:var(--w);height:var(--w);left:calc(50% - var(--w) * .36);top:40px}
+.diya i,.diya b{position:absolute;inset:0;mix-blend-mode:screen}
+.diya i{background:url(../assets/images/hero-diya.jpg) center/cover;-webkit-mask-image:radial-gradient(ellipse 5% 17% at 36.2% 27%,#000 55%,transparent);mask-image:radial-gradient(ellipse 5% 17% at 36.2% 27%,#000 55%,transparent);transform-origin:36.2% 42%;animation:shikha 1.7s ease-in-out infinite}
+.diya b{background:radial-gradient(circle at 36.2% 31%,rgba(255,180,70,.5),rgba(255,130,30,.16) 17%,transparent 36%);animation:abha 2.9s ease-in-out infinite}
+@keyframes shikha{0%,100%{transform:none;opacity:.6}18%{transform:scale(1.05,1.1) skewX(2.5deg);opacity:.9}37%{transform:scale(.97,.98) skewX(-1.5deg);opacity:.5}58%{transform:scale(1.08,1.06) skewX(-3deg);opacity:.85}79%{transform:scale(.98,1.12) skewX(1.5deg);opacity:.7}}
+@keyframes abha{0%,100%{opacity:.55}23%{opacity:.95}41%{opacity:.65}67%{opacity:1}84%{opacity:.7}}
