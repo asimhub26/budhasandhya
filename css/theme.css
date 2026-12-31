@@ -47,3 +47,15 @@ footer small{display:block;color:#d9c3b0}
   body:has(.hero) #menu{background:rgba(5,5,7,.97);box-shadow:none}
   .track{grid-auto-columns:76%}
 }
+
+/* আলো-আঁধারি: কিছু অংশ dark, কিছু light */
+#our-space,#we-are,html body main :not(#logs)>article:nth-of-type(even){--coal:#181522;--brass:#d9a94f;--flame:#ffc766;--ivory:#f3e9d6;--mute:#c2b9aa;color:var(--ivory)}
+html #our-space,html #we-are{background:#110f1c}
+html #our-space .cats a{color:var(--ivory);background:linear-gradient(155deg,#2a2540,#17141f);border-color:rgba(217,169,79,.35);border-bottom-color:var(--brass);box-shadow:none}
+html #our-space .cats a:hover{border-color:var(--flame)}
+html body main :not(#logs)>article:nth-of-type(even){background:linear-gradient(155deg,#242038,#131119)}
+html body main :not(#logs)>article:nth-of-type(even) .btn{color:#211409}
+
+/* সদস্য card: নাম ও card-এর shadow হালকা */
+html .card strong{text-shadow:none;font-weight:500}
+html .card,html .card:hover{box-shadow:0 4px 12px rgba(90,55,20,.08)}
