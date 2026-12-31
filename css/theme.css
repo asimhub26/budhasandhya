@@ -2,17 +2,14 @@
 :root{--black:#fbf6ee;--navy:#f2e6d2;--coal:#fffdf9;--brass:#9a6a24;--flame:#8e2430;--ivory:#2e201a;--mute:#6f5e52;--line:rgba(154,106,36,.32)}
 html body{background:var(--black);color:var(--ivory)}
 .nav{background:rgba(255,251,244,.93);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(90,55,20,.08)}
-.brand{color:var(--flame);margin-right:auto}.brand .flame{fill:#e08a1e}
+.brand{color:var(--flame)}.back+.brand{margin-right:auto}.back+.brand .flame{fill:#e08a1e}
 .back{flex:none;width:40px;height:40px;margin-right:10px;border:1px solid var(--brass);border-radius:50%;color:var(--flame);font-size:1.3rem;line-height:1}
 
-/* প্রথম পাতার ওপরের অংশ: সন্ধ্যার খিলান-জানালায় প্রদীপ */
-html .hero{--arch:min(74vw,330px);display:flex;flex-direction:column;align-items:center;min-height:0;padding:100px 16px 36px;background:radial-gradient(ellipse at 50% 30%,#ffe7b8,var(--black) 68%)}
-html .hero::before{position:static;flex:none;z-index:0;width:var(--arch);height:calc(var(--arch) * 1.15);border-radius:999px 999px 18px 18px;border:6px solid #fffdf9;outline:1px solid var(--brass);box-shadow:0 22px 44px rgba(90,45,10,.28);filter:none;-webkit-mask-image:none;mask-image:none;background:#000 url(../assets/images/hero-diya.jpg) 38% 50%/cover}
-html .hero-text{position:static;margin-top:18px;text-shadow:none}
-html .hero h1{color:var(--flame);text-shadow:none}
-html .hero .tag{text-shadow:none}
-/* বীণা ছোট */
-html .hero::after{position:static;transform:none;width:min(54vw,250px);aspect-ratio:2/1;margin-top:14px;opacity:1;filter:none}
+/* প্রথম পাতার hero ও তার menu আগের মতোই */
+body:has(.hero) .nav,.hero{--black:#050507;--navy:#0b1024;--coal:#16161d;--brass:#c9953f;--flame:#ffc766;--ivory:#f3e9d6;--mute:#b5ad9f;color:var(--ivory)}
+body:has(.hero) .nav{background:rgba(5,5,7,.6);border-bottom:1px solid rgba(201,149,63,.2);box-shadow:none}
+/* শুধু বীণা একটু ছোট */
+html .hero::after{width:min(72vw,400px)}
 
 .band:nth-of-type(even){background:var(--navy)}
 h2 small{color:var(--brass)}
@@ -47,5 +44,6 @@ footer small{display:block;color:#d9c3b0}
 
 @media(max-width:900px){
   #menu{background:#fffbf4;box-shadow:0 14px 24px rgba(90,55,20,.15)}
+  body:has(.hero) #menu{background:rgba(5,5,7,.97);box-shadow:none}
   .track{grid-auto-columns:76%}
 }
