@@ -10,7 +10,7 @@ html body{background:var(--black);color:var(--ivory)}
 body:has(.hero) .nav,.hero{--black:#050507;--navy:#0b1024;--coal:#16161d;--brass:#c9953f;--flame:#ffc766;--ivory:#f3e9d6;--mute:#b5ad9f;color:var(--ivory)}
 body:has(.hero) .nav{background:rgba(5,5,7,.6);border-bottom:1px solid rgba(201,149,63,.2);box-shadow:none}
 /* শুধু বীণা একটু ছোট */
-html .hero::after{width:min(72vw,400px)}
+html .hero::after{width:min(72vw,400px);top:calc(var(--w) * .62 + 200px)}
 
 .band:nth-of-type(even){background:var(--navy)}
 h2 small{color:var(--brass)}
@@ -73,5 +73,5 @@ html body h1:not(.hero h1){text-shadow:0 1px 2px rgba(90,55,20,.18)}
 @keyframes abha{0%,100%{opacity:.55}23%{opacity:.95}41%{opacity:.65}67%{opacity:1}84%{opacity:.7}}
 
 /* বাংলা ফন্ট: বর্ণমালা (Codepotro) */
-html body,html body :is(h1,h2,h3,p,a,li,strong,em,span,div,button,input,select,textarea,option,label,footer){font-family:"Bornomala-Regular","Noto Serif Bengali","Nirmala UI",serif;font-synthesis-weight:600}
+html body,html body :is(h1,h2,h3,p,a,li,strong,em,span,div,button,input,select,textarea,option,label,footer){font-family:"Bornomala-Regular","Noto Serif Bengali","Nirmala UI",serif;font-synthesis-weight:none}
 html body :is(#menu a,#menu .login,.hero .en,h2 small,.cats span){font-family:"Cormorant Garamond","Bornomala-Regular",serif}
