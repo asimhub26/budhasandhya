@@ -22,6 +22,7 @@ h3::after{content:"✦";display:block;font-size:.9rem;color:var(--brass);margin:
 #more{display:block;margin:28px auto 0;padding:8px 26px;border:1px solid var(--brass);border-radius:30px}
 [hidden]{display:none !important}
 </style>
+<link rel="stylesheet" href="css/theme.css?v=1">
 </head>
 <body>
 <main>
@@ -33,7 +34,7 @@ h3::after{content:"✦";display:block;font-size:.9rem;color:var(--brass);margin:
 <script src="js/config.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const NAMES = { poetry: "কবিতা", songs: "গান", essays: "প্রবন্ধ", stories: "গল্প", novels: "উপন্যাস", art: "অঙ্কন ও চিত্রকলা", photo: "ফটোগ্রাফি", other: "অন্যান্য সৃজনশীল কাজ" };
+const NAMES = { poetry: "কবিতা", songs: "গান", essays: "প্রবন্ধ", stories: "গল্প", novels: "উপন্যাস", art: "অঙ্কন ও চিত্রকলা", photo: "ফটোগ্রাফি", quotes: "বাণী এবং উক্তি", other: "অন্যান্য সৃজনশীল কাজ" };
 const params = new URLSearchParams(location.search), cat = params.get("c"), id = params.get("id") || "";
 const filter = cat ? "category=" + encodeURIComponent(cat) : "memberId=" + encodeURIComponent(id);
 let page = 1;
@@ -97,6 +98,6 @@ async function load() {
 })();
 $("more").onclick = load;
 </script>
-<script src="js/nav.js"></script>
+<script src="js/nav.js?v=9"></script>
 </body>
 </html>
