@@ -10,7 +10,7 @@ html body{background:var(--black);color:var(--ivory)}
 body:has(.hero) .nav,.hero{--black:#050507;--navy:#0b1024;--coal:#16161d;--brass:#c9953f;--flame:#ffc766;--ivory:#f3e9d6;--mute:#b5ad9f;color:var(--ivory)}
 body:has(.hero) .nav{background:rgba(5,5,7,.6);border-bottom:1px solid rgba(201,149,63,.2);box-shadow:none}
 /* শুধু বীণা একটু ছোট */
-html .hero::after{width:min(72vw,400px);top:calc(var(--w) * .62 + 90px)}
+html .hero::after{width:min(72vw,400px);top:calc(var(--w) * .62 + 150px)}
 
 .band:nth-of-type(even){background:var(--navy)}
 h2 small{color:var(--brass)}
