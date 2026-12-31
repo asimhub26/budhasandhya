@@ -59,3 +59,6 @@ html body main :not(#logs)>article:nth-of-type(even) .btn{color:#211409}
 /* সদস্য card: নাম ও card-এর shadow হালকা */
 html .card strong{text-shadow:none;font-weight:500}
 html .card,html .card:hover{box-shadow:0 4px 12px rgba(90,55,20,.08)}
+
+/* সদস্যের পাতার বড় নাম: shadow হালকা (প্রথম পাতার hero বাদে) */
+html body h1:not(.hero h1){text-shadow:0 1px 2px rgba(90,55,20,.18)}
