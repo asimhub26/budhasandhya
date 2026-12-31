@@ -87,6 +87,17 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .hero{min-height:max(100svh,calc(var(--w) * 1.1 + 300px))}
 .hero::after{top:calc(var(--w) * .62 + 160px);opacity:.55}
 .hero-text .tag{text-shadow:0 1px 3px #000,0 0 8px #000,0 0 16px #000}
+/* বীণার সাইজ বড় করার override */
+.hero {
+  min-height: max(100svh, calc(var(--w) * 1.1 + 520px));
+}
+
+.hero::after {
+  width: min(98vw, 760px); /* আগে 560px ছিল; আরও বড় চাইলে 860px-920px করুন */
+  top: calc(var(--w) * .62 + 130px);
+  opacity: .62;
+}
+
 
 /* ===== v8: এক font, গোছানো page ও card ===== */
 body,button,input,select,textarea,h1,h2,h3,h4,label,summary,small{font-family:"Noto Serif Bengali","Nirmala UI","Vrinda",serif;letter-spacing:0}
