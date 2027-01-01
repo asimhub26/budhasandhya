@@ -94,7 +94,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 
 .hero::after {
   width: min(88vw,720px); /* আগে 560px ছিল; আরও বড় চাইলে 860px-920px করুন */
-  top: calc(var(--w) * .62 + 130px);
+  top: calc(var(--w) * .62 + 90px);
   opacity: .62;
 }
 
