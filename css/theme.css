@@ -77,6 +77,6 @@ html body,html body :is(h1,h2,h3,p,a,li,strong,em,span,div,button,input,select,t
 html body :is(#menu a,#menu .login,.hero .en,h2 small,.cats span){font-family:"Cormorant Garamond","Bornomala-Regular",serif}
 
 /* hero-র উচ্চতা বীণার ঠিক নিচে শেষ হবে */
-html .hero{--vt:calc(var(--w) * .62 + 200px);min-height:calc(var(--vt) + min(36vw, 200px) + 30px);padding-bottom:0}
+html .hero{--vt:calc(var(--w) * .62 + 200px);min-height:calc(var(--vt) + min(36vw, 200px) + 40px);padding-bottom:0}
 html .hero::after{top:var(--vt)}
 @media (orientation: landscape){html .hero{--vt:calc(var(--w) * .62 + 260px)}}
