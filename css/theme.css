@@ -76,7 +76,7 @@ html body :is(#menu a,#menu .login,.hero .en,h2 small,.cats span){font-family:"C
 /* hero-র উচ্চতা বীণার ঠিক নিচে শেষ হবে */
 html .hero{--vt:calc(var(--w) * .62 + 200px);min-height:calc(var(--vt) + min(36vw, 200px) + 30px);padding-bottom:0}
 html .hero::after{top:var(--vt)}
-@media (orientation: landscape){html .hero{--vt:calc(var(--w) * .62 + 210px)}}
+@media (orientation: landscape){html .hero{--vt:calc(var(--w) * .62 + 200px)}}
 
 /* প্রথম পাতা: একটি dark, একটি light; কম ফাঁকা */
 html .band{padding-top:20px;padding-bottom:20px}
