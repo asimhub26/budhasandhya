@@ -1,11 +1,11 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css?v=6"><style>main{max-width:760px;margin:auto;padding:32px 18px}input,select,textarea{width:100%;margin-top:10px;padding:10px;font:inherit;color:var(--ivory);background:var(--coal);border:1px solid #6b5a3c;border-radius:10px}.btn{margin:12px 8px 0 0;padding:6px 20px;border:1px solid var(--brass);border-radius:10px}article{border-bottom:1px solid #6b5a3c;padding:14px 0;overflow-wrap:anywhere;white-space:pre-line}[hidden]{display:none}</style><title>Dashboard | বুধসন্ধ্যা</title><link rel="stylesheet" href="css/theme.css?v=1">
 </head><body><main>
 
-<p id="msg" role="status">আনা হচ্ছে…</p>
+<p id="msg" role="status">Loading…</p>
 <div id="app" hidden>
-<h2>আমার Profile</h2>
+<h2>My Profile</h2>
 <form id="pf"><input name="name" placeholder="নাম" maxlength="80" required><input name="designation" placeholder="পরিচয়" maxlength="40"><input name="intro" placeholder="ছোট পরিচিতি" maxlength="160"><textarea name="bio" rows="14" placeholder="জীবনী" maxlength="20000"></textarea><button class="btn">Profile Save করুন</button></form>
-<p><a id="public">আমার public page দেখুন</a></p>
+<p><a id="public">Go to My Page</a></p>
 <h2>লেখা জমা দিন</h2>
 <form id="cf"><input type="hidden" name="contentId"><select name="category" required></select><input name="title" placeholder="শিরোনাম" maxlength="150" required><textarea name="body" rows="22" placeholder="এখানে লিখুন" maxlength="45000"></textarea><input type="file" name="file" accept=".txt,.doc,.docx,.jpg,.jpeg,.png"><button class="btn">অনুমোদনের জন্য পাঠান</button><button class="btn" type="reset">নতুন লেখা</button></form>
 <h2>আমার লেখা</h2><div id="list"></div>
@@ -54,7 +54,7 @@ cf.onsubmit = async e => {
   const data = Object.fromEntries(new FormData(cf)), f = cf.elements.file.files[0];
   if (f && f.size > 5 * 1024 * 1024) { $("msg").textContent = "ফাইল 5 MB-এর বেশি।"; scrollTo(0, 0); return; }
   delete data.file;
-  if (await run(async () => call("saveContent", { ...data, file: f ? await readFile(f) : null }), "জমা হয়েছে, অনুমোদনের অপেক্ষায়।")) cf.reset();
+  if (await run(async () => call("saveContent", { ...data, file: f ? await readFile(f) : null }), "Submitted, wait for approval")) cf.reset();
 };
 run(() => call("myData"), "");
 </script><script src="js/nav.js?v=9"></script>
