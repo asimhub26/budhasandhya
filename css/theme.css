@@ -79,7 +79,7 @@ html .hero::after{top:var(--vt)}
 @media (orientation: landscape){html .hero{--vt:calc(var(--w) * .62 + 230px)}}
 
 /* প্রথম পাতা: একটি dark, একটি light; কম ফাঁকা */
-html .band{padding-top:30px;padding-bottom:30px}
+html .band{padding-top:20px;padding-bottom:20px}
 html .hero+.band{background:linear-gradient(#000,#110f1c 120px);padding-top:16px}
 html #our-space{background:var(--black)}
 html #about,html #contact{background:#110f1c}
